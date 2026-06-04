@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>All Properties</h1>
+
+{% for property in properties %}
+
+    <h3>{{ property.title }}</h3>
+  <p>{{ property.state }}</p>
+    <p>{{ property.city }}</p>
+
+    <p>{{ property.price }}</p>
+
+  
+
+
+
+<!-- <a href="/edit-property/{{ property.id }}">
+    Edit
+</a>
+
+<a href="/delete-property/{{ property.id }}">
+    Delete
+</a> -->
+
+<a href="{% url 'edit_property' property.id %}">
+    Edit
+</a>
+
+<a href="{% url 'delete_property' property.id %}">
+    Delete
+</a>
+    <hr>
+
+{% endfor %}
+
+{% endblock %}
