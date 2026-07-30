@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>My Wishlist</h1>
+
+{% for wishlist in wishlist_items %}
+
+    <h3>{{ wishlist.property.title }}</h3>
+
+    <p>{{ wishlist.property.city }}</p>
+
+    <p>{{ wishlist.property.price }}</p>
+
+    <hr>
+
+    <a href="{% url 'remove_from_wishlist' wishlist.property.id %}">
+    ❌ Remove
+</a>
+
+{% empty %}
+
+    <h3>No properties in wishlist.</h3>
+
+{% endfor %}
+
+
+{% endblock %}

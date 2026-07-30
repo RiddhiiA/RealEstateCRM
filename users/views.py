@@ -3,6 +3,8 @@ from .forms import SignupForm
 from django.contrib.auth import login,logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.http import HttpResponse
+from django.contrib.auth.decorators import login_required
+
 
 def home(request):
     if request.user.is_authenticated:
@@ -62,11 +64,35 @@ def logout_view(request):
     logout(request)
     return redirect('/login')
 
+@login_required
 def admin_dashboard(request):
-    return redirect("admin_dashboard")
 
+    if request.user.role != "ADMIN":
+        return redirect("login")
+
+    return render(
+        request,
+        "admin_dashboard.html"
+    )
+
+@login_required
 def employee_dashboard(request):
-    return redirect("employee_dashboard")
 
+    if request.user.role != "EMPLOYEE":
+        return redirect("login")
+
+    return render(
+        request,
+        "employee_dashboard.html"
+    )
+
+@login_required
 def customer_dashboard(request):
-    return redirect("customer_dashboard")
+
+    if request.user.role != "CUSTOMER":
+        return redirect("login")
+
+    return render(
+        request,
+        "customer-dashboard.html"
+    )

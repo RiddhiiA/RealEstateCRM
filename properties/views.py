@@ -8,7 +8,6 @@ from django.shortcuts import get_object_or_404
 
 #only admin can access this page
 def AddNewproperty_view(request):
-
     if request.method == 'POST':
         form = AddnewProperty(
             request.POST,
@@ -61,6 +60,7 @@ def edit_property(request, id):
     )
     
 def delete_property(request, id):
+    
 
     property = get_object_or_404(
         Property,

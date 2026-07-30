@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Customer Dashboard</h1>
+
+<h2>Welcome {{ request.user.username }}</h2>
+
+<hr>
+
+<a href="{% url 'property_list' %}">
+    🏠 Browse Properties
+</a>
+
+<br><br>
+
+<a href="{% url 'my_wishlist' %}">
+    ❤️ My Wishlist
+</a>
+
+<br><br>
+
+<a href="{% url 'logout' %}">
+    Logout
+</a>
+
+{% endblock %}
