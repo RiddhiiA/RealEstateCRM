@@ -1,11 +1,13 @@
 from django.shortcuts import render,redirect
-from .forms import SignupForm
-from django.contrib.auth import login,logout
-from django.contrib.auth.forms import AuthenticationForm
+from .forms import EditProfileForm, SignupForm
+from django.contrib.auth import login,logout,update_session_auth_hash
+from django.contrib.auth.forms import AuthenticationForm,PasswordChangeForm
 from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
+from properties.models import Property
+from wishlist.models import Wishlist
 
-
+@login_required
 def home(request):
     if request.user.is_authenticated:
         return HttpResponse(
@@ -60,6 +62,7 @@ def login_view(request):
         {'form': form}
     )
     
+@login_required
 def logout_view(request):
     logout(request)
     return redirect('/login')
@@ -86,13 +89,112 @@ def employee_dashboard(request):
         "employee_dashboard.html"
     )
 
+
 @login_required
 def customer_dashboard(request):
 
     if request.user.role != "CUSTOMER":
         return redirect("login")
 
+    total_properties = Property.objects.count()
+
+    wishlist_count = Wishlist.objects.filter(
+        customer=request.user
+    ).count()
+
+    recent_properties = Property.objects.order_by(
+        '-created_at'
+    )[:5]
+    
+    
+    context = {
+        'total_properties': total_properties,
+        'wishlist_count': wishlist_count,
+        'recent_properties': recent_properties,
+    }
+
     return render(
         request,
-        "customer-dashboard.html"
+        'customer-dashboard.html',
+        context
+    
+    )
+    
+@login_required
+def my_profile(request):
+
+    return render(
+        request,
+        'my_profile.html',
+        {
+            'user': request.user
+        }
+    )
+
+@login_required
+def edit_profile(request):
+
+    if request.method == 'POST':
+
+        form = EditProfileForm(
+            request.POST,
+            instance=request.user
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect('my_profile')
+
+    else:
+
+        form = EditProfileForm(
+            instance=request.user
+        )
+
+    return render(
+        request,
+        'edit_profile.html',
+        {
+            'form': form
+        }
+    )
+    
+
+@login_required
+def change_password(request):
+
+    if request.method == 'POST':
+
+        form = PasswordChangeForm(
+            request.user,
+            request.POST
+        )
+
+        if form.is_valid():
+
+            user = form.save()
+            # #Django refreshes the current session using the new password hash.
+
+            update_session_auth_hash(
+                request,
+                user
+            )
+
+            return redirect('my_profile')
+
+        else:
+            print(form.errors)
+
+    else:
+
+        form = PasswordChangeForm(request.user)
+
+    return render(
+        request,
+        'change_password.html',
+        {
+            'form': form
+        }
     )

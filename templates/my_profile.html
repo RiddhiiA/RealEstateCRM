@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>My Profile</h2>
+
+<p><b>Username:</b> {{ user.username }}</p>
+
+<p><b>Email:</b> {{ user.email }}</p>
+
+<p><b>Role:</b> {{ user.role }}</p>
+
+<a href="{% url 'edit_profile' %}">
+    Edit Profile
+</a>
+
+<a href="{% url 'change_password' %}">
+   Change Password
+</a>
+
+{% endblock %}

@@ -59,9 +59,22 @@ def edit_property(request, id):
         {'form': form}
     )
     
-def delete_property(request, id):
-    
+def property_detail(request, id):
+    property = get_object_or_404(
+        Property,
+        id=id
+    )
 
+    return render(
+        request,
+        'property_detail.html',
+        {
+            'property': property
+        }
+    )    
+
+
+def delete_property(request, id):
     property = get_object_or_404(
         Property,
         id=id

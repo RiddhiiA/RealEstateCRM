@@ -19,11 +19,16 @@ urlpatterns = [
     
     #property urls
     path('add-property',property_views.AddNewproperty_view,name='add-property'),
-    path('properties/',property_views.property_list,name='property_list'),
-    
     path('edit-property/<int:id>/',property_views.edit_property,name='edit_property'),
     path('delete-property/<int:id>/',property_views.delete_property,name='delete_property'),
-    
+    path('properties/',property_views.property_list,name='property_list'),
+    path('property/<int:id>/',property_views.property_detail,name='property_detail'),
+
     #any url that starts with wishlist/ will be handled by the wishlist app
     path('', include('wishlist.urls')),
+    
+    path('my_profile/',user_views.my_profile,name='my_profile'),
+    path('edit_profile/',user_views.edit_profile,name='edit_profile'),
+    
+    path('change_password/',user_views.change_password,name='change_password'),
 ]

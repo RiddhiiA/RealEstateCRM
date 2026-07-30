@@ -12,18 +12,15 @@
 
     <p>{{ property.price }}</p>
 
-  
+  <a href="{% url 'property_detail' property.id %}">
+    View Details
+</a>
 
 <a href="{% url 'add_to_wishlist' property.id %}">
     ❤️ Add to Wishlist
 </a>
-<!-- <a href="/edit-property/{{ property.id }}">
-    Edit
-</a>
 
-<a href="/delete-property/{{ property.id }}">
-    Delete
-</a> -->
+
 
 <a href="{% url 'edit_property' property.id %}">
     Edit

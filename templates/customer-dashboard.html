@@ -6,6 +6,36 @@
 
 <h2>Welcome {{ request.user.username }}</h2>
 
+
+  <a href="{% url 'my_profile' %}">
+    My profile
+</a>
+<hr>
+
+<h3>Total Properties : {{ total_properties }}</h3>
+
+<h3>My Wishlist : {{ wishlist_count }}</h3>
+
+<hr>
+<h2>Recent Properties</h2>
+
+{% for property in recent_properties %}
+
+    <h4>{{ property.title }}</h4>
+
+    <p>{{ property.city }}</p>
+
+    <p>₹ {{ property.price }}</p>
+  <a href="{% url 'property_detail' property.id %}">
+    View Details
+</a>
+    <hr>
+
+{% empty %}
+
+    <p>No properties available.</p>
+
+{% endfor %}
 <hr>
 
 <a href="{% url 'property_list' %}">

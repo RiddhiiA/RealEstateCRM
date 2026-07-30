@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{ property.title }}</h1>
+
+{% if property.image %}
+    <img src="{{ property.image.url }}" width="350">
+{% endif %}
+
+<p><b>State:</b> {{ property.state }}</p>
+
+<p><b>City:</b> {{ property.city }}</p>
+
+<p><b>Price:</b> ₹ {{ property.price }}</p>
+
+<p><b>Description:</b></p>
+
+<p>{{ property.description }}</p>
+
+<a href="{% url 'add_to_wishlist' property.id %}">
+    ❤️ Add to Wishlist
+</a>
+
+<br><br>
+
+<a href="{% url 'property_list' %}">
+    ← Back to Properties
+</a>
+
+{% endblock %}
